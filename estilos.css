@@ -1,0 +1,202 @@
+/* Estilos Globales Reutilizables */
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.text-shadow {
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+}
+
+/* ================= HERO SECTION (Con Video) ================= */
+.hero-wrap {
+    height: 80vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Estilos para que el video cubra todo el fondo sin deformarse */
+.video-fondo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translateX(-50%) translateY(-50%);
+    z-index: 0;
+    object-fit: cover;
+}
+
+/* Capa semitransparente para que se pueda leer el texto sobre el video */
+.capa-oscura {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* 50% de opacidad negra */
+    z-index: 1;
+}
+
+/* ================= CARDS (Destinos) ================= */
+.card-custom {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    border: none;
+    overflow: hidden;
+}
+
+.card-custom:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.card-custom img {
+    transition: transform 0.5s ease;
+}
+
+.card-custom:hover img {
+    transform: scale(1.05);
+}
+
+/* ================= FOOTER ================= */
+footer i:hover {
+    color: #0d6efd;
+    transition: color 0.3s ease;
+}
+
+/* ================= DESTINOS ================= */
+/* Le da a la imagen un movimiento suave y fluido de medio segundo */
+.img-zoom {
+    transition: transform 0.5s ease;
+}
+
+/* Esta es la clase que jQuery va a inyectar cuando pasemos el mouse */
+.zoom-activo {
+    transform: scale(1.1); /* Agranda la imagen un 10% */
+}
+
+/* =========================================
+   3. AGENCIAS: EFECTO FLIP CARD (3D)
+========================================= */
+
+.flip-card-container {
+    background-color: transparent;
+    perspective: 1000px; /* Le da la profundidad al efecto 3D */
+    height: 350px; /* Obliga a la tarjeta a tener altura fija para poder girar */
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s ease-in-out;
+    transform-style: preserve-3d; /* Permite que el Frente y Atrás vivan en un espacio 3D */
+}
+
+/* Esta es la clase que jQuery va a inyectar (toggle) para hacer el giro */
+.flip-card-inner.is-flipped {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    /* Estas dos líneas ocultan la "nuca" de la tarjeta para que no se vea al revés */
+    -webkit-backface-visibility: hidden; 
+    backface-visibility: hidden;
+}
+
+/* La parte de atrás ya arranca dada vuelta desde el principio */
+.flip-card-back {
+    transform: rotateY(180deg);
+}
+
+/* =========================================
+   4. AGENCIAS: SISTEMA DE RATING
+========================================= */
+
+.star-item {
+    cursor: pointer;
+    font-size: 1.8rem;
+    color: #6c757d; /* Gris de Bootstrap por defecto */
+    transition: color 0.2s;
+}
+
+/* Clases que aplicará jQuery para colorear de amarillo/dorado */
+.star-item.hovered,
+.star-item.active {
+    color: #ffc107; /* Color 'warning' de Bootstrap */
+}
+
+/* =========================================
+   5. PRECIOS: HOVER DINÁMICO DE COLUMNAS
+========================================= */
+
+/* Le damos una transición suave a las celdas de la tabla para que el cambio de color no sea brusco */
+#tabla-paquetes td, #tabla-paquetes th {
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Esta clase será inyectada por jQuery al pasar el mouse */
+.columna-activa {
+    background-color: rgba(13, 110, 253, 0.08) !important; /* Un fondo celeste muy sutil */
+    transform: scale(1.01);
+}
+
+/* =========================================
+   6. BLOG: ANIMACIONES AL HACER SCROLL
+========================================= */
+
+/* Estado inicial (escondido) */
+.scroll-anim {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+/* Estado cuando se vuelve visible (activado por jQuery) */
+.scroll-anim.aparecer {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Ajuste para las imágenes de las tarjetas del blog */
+.item-blog .card-img-top {
+    height: 250px; /* Tú eliges la altura, 250px suele quedar muy bien */
+    object-fit: cover; /* Truco mágico: recorta la foto para que llene el espacio sin estirarse */
+    object-position: center; /* Centra el recorte para no perder lo importante */
+}
+
+/* Opcional: Si quieres que el post destacado (el grande) sea más alto */
+.col-12.item-blog img {
+    height: 400px; 
+    object-fit: cover;
+}
+
+/* =========================================
+   7. MÓDULO PHISHING: INTERACTIVIDAD
+========================================= */
+
+.trampa {
+    transition: all 0.3s ease;
+    border-radius: 4px;
+}
+
+/* Solo le mostramos el cursor de mano si pasa por encima */
+.trampa:hover {
+    background-color: rgba(255, 193, 7, 0.2);
+    cursor: pointer;
+}
+
+/* Clase para marcar las que ya fueron descubiertas */
+.trampa-descubierta {
+    background-color: rgba(25, 135, 84, 0.2) !important;
+    border: 1px solid #198754;
+    color: #198754 !important;
+}

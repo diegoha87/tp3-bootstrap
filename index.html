@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turismo Jujuy - APU 2008</title>
+    <!--<link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.css">-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">JUJUY TURISMO</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navPrincipal">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navPrincipal">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="dropDestinos" role="button" data-bs-toggle="dropdown">Destinos</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="destinos.html">Quebrada</a></li>
+                            <li><a class="dropdown-item" href="destinos.html">Puna</a></li>
+                            <li><a class="dropdown-item" href="destinos.html">Valles</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="agencias.html">Agencias</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="precios.html">Precio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <button class="btn btn-outline-warning btn-sm mt-1" data-bs-toggle="modal" data-bs-target="#modalPhishing">
+                            <i class="bi bi-shield-lock-fill"></i> Tips de Seguridad
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <header class="hero-wrap position-relative overflow-hidden">
+            
+            <video autoplay loop muted playsinline class="video-fondo">
+                <source src="https://media.istockphoto.com/id/1504116579/video/aerial-view-cerro-siete-colores-purmamarca-jujuy-argentina.mp4?s=mp4-640x640-is&k=20&c=Gllrid4ISUcTPpQjfYwzlSZhH-26yUkS-KvoYrvUjqo=" type="video/mp4">
+            </video>
+
+            <div class="capa-oscura"></div>
+
+            <div class="container text-center text-white position-relative" style="z-index: 2;">
+                <div id="animar-hero" style="display: none;">
+                    <h1 class="display-2 fw-bold text-shadow mt-5">Explora Jujuy</h1>
+                    <p class="lead text-shadow">Tu aventura en el norte argentino comienza hoy.</p>
+                    <a href="#destinos" class="btn btn-primary btn-lg mt-3">Ver Destinos</a>
+                </div>
+            </div>
+        </header>
+
+        <section id="destinos" class="container py-5">
+            <h2 class="text-center mb-5">Destinos Destacados</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card card-custom h-100">
+                        <img src="img/purmamarca.jpg" class="card-img-top" alt="Cerro de los Siete Colores en Purmamarca">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary">Purmamarca</h5>
+                            <p class="card-text">Hogar del imponente Cerro de los Siete Colores.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-custom h-100">
+                        <img src="img/tilcara.jpg" class="card-img-top" alt="Tilcara">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary">Tilcara</h5>
+                            <p class="card-text">Cuna de la cultura andina y arqueología precolombina.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-custom h-100">
+                        <img src="img/salinas.jpg" class="card-img-top" alt="Salinas">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary">Salinas Grandes</h5>
+                            <p class="card-text">Un desierto blanco bajo el cielo más azul.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-primary text-white py-5">
+            <div class="container">
+                <div class="row text-center">
+                    <div class="col-md-4">
+                        <div class="fs-1 fw-bold num-animar" data-valor="2500">0</div>
+                        <p>Turistas este mes</p>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="fs-1 fw-bold num-animar" data-valor="45">0</div>
+                        <p>Agencias registradas</p>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="fs-1 fw-bold num-animar" data-valor="120">0</div>
+                        <p>Rutas guiadas</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container py-5">
+            <h2 class="text-center mb-4">Testimonios</h2>
+            <div id="sliderTestimonios" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner bg-light p-5 rounded text-center">
+                    <div class="carousel-item active">
+                        <p class="fst-italic">"Una experiencia inolvidable. Las montañas son mágicas."</p>
+                        <footer class="blockquote-footer mt-2">Juan Pérez</footer>
+                    </div>
+                    <div class="carousel-item">
+                        <p class="fst-italic">"Excelente organización y paisajes que parecen de otro mundo."</p>
+                        <footer class="blockquote-footer mt-2">Laura Morales</footer>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#sliderTestimonios" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon text-dark" aria-hidden="true"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#sliderTestimonios" data-bs-slide="next">
+                    <span class="carousel-control-next-icon text-dark" aria-hidden="true"></span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+   
+
+    <div class="modal fade" id="modalPhishing" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title"><i class="bi bi-exclamation-triangle-fill me-2"></i>¡ALERTA! Identifica el Fraude</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="alert alert-info">
+                        <strong>Instrucciones:</strong> Observa el siguiente correo electrónico falso y <strong>haz clic en las 3 señales de fraude</strong> que encuentres.
+                    </div>
+
+                    <div class="border rounded p-4 bg-white shadow-sm" id="email-falso">
+                        <div class="border-bottom mb-3 pb-2">
+                            <p class="mb-1"><strong>De:</strong> <span class="badge bg-light text-dark trampa" data-info="¡ALERTA! El correo usa un dominio gratuito (@gmail) y no uno oficial (@jujuyturismo.com.ar)">jujuy-premios-ganaste@gmail.com</span></p>
+                            <p class="mb-1"><strong>Para:</strong> turista-afortunado@gmail.com</p>
+                            <p class="mb-0"><strong>Asunto:</strong> ¡URGENTE! GANASTE UN VIAJE A LAS SALINAS</p>
+                        </div>
+                        
+                        <div class="cuerpo-email">
+                            <p>Estimado usaurio,</p>
+                            <p>Felicidades, as sido seleccionado para un viaje gratis. <span class="text-primary text-decoration-underline trampa" style="cursor:pointer;" data-info="¡CUIDADO! Las faltas de ortografía (as, usaurio) son señales clásicas de correos fraudulentos.">Haga clic aquí inmediatamente</span> para reclamar su premio.</p>
+                            
+                            <p>Necesitamos que valide sus datos en nuestro sitio oficial:</p>
+                            <div class="bg-light p-2 rounded text-center mb-3">
+                                <code class="trampa" style="cursor:pointer;" data-info="¡PELIGRO! La dirección dice 'jujuy-promo-falsa.com' y no la web real. Siempre revisa la URL.">http://www.jujuy-promo-falsa.com/ganaste-viaje</code>
+                            </div>
+                            
+                            <p class="small text-muted">Si no responde en 10 minutos, perderá su premio para siempre.</p>
+                        </div>
+                    </div>
+
+                    <div id="feedback-phishing" class="mt-4 p-3 border rounded d-none bg-light">
+                        <h6 class="fw-bold"><i class="bi bi-lightbulb-fill text-warning me-2"></i>Explicación Técnica:</h6>
+                        <p id="texto-explicacion" class="mb-0"></p>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <p class="mb-0">Encontrados: <span id="contador-trampas" class="fw-bold">0</span>/3</p>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 class="mb-3">Newsletter</h5>
+                    <form>
+                        <input type="email" class="form-control mb-2" placeholder="Tu correo">
+                        <button class="btn btn-outline-light w-100">Suscribirme</button>
+                    </form>
+                </div>
+                
+                <div class="col-md-4 text-center">
+                    <h5 class="mb-3">Seguinos</h5>
+                    <div class="d-flex justify-content-center gap-3 fs-3">
+                        <a href="#" class="text-white"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <h5 class="mb-3">Nuestra Oficina</h5>
+                    <div class="ratio ratio-16x9">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d115865.73809623512!2d-65.3855523582031!3d-24.18321689999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x941b0f5cd827d065%3A0x7d02cb0bb2866992!2sSan%20Salvador%20de%20Jujuy%2C%20Jujuy!5e0!3m2!1ses-419!2sar!4v1714000000000!5m2!1ses-419!2sar" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-4 border-secondary">
+            <div class="text-center small">
+                <p class="mb-0">© 2026 - Universidad Nacional de Jujuy - Facultad de Ingeniería</p>
+            </div>
+        </div>
+    </footer>
+
+    <!--<script src="node_modules/jquery/dist/jquery.min.js"></script>
+    <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>-->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="scripts.js"></script>
+</body>
+</html>

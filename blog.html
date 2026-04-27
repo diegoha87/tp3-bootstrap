@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Viajero - Explora Jujuy</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">JUJUY TURISMO</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navPrincipal">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navPrincipal">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="dropDestinos" role="button" data-bs-toggle="dropdown">Destinos</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="destinos.html">Quebrada</a></li>
+                            <li><a class="dropdown-item" href="destinos.html">Puna</a></li>
+                            <li><a class="dropdown-item" href="destinos.html">Valles</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="agencias.html">Agencias</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="precios.html">Precio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <button class="btn btn-outline-warning btn-sm mt-1" data-bs-toggle="modal" data-bs-target="#modalPhishing">
+                            <i class="bi bi-shield-lock-fill"></i> Tips de Seguridad
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-white border-bottom py-5 mb-5">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold">Blog Viajero</h1>
+            <p class="lead text-muted">Historias, consejos y la mejor gastronomía del Norte.</p>
+            
+            <div class="mt-4" id="filtros-blog">
+                <button class="btn btn-sm btn-outline-dark active m-1" data-cat="todos">Todos</button>
+                <button class="btn btn-sm btn-outline-dark m-1" data-cat="consejos">Consejos</button>
+                <button class="btn btn-sm btn-outline-dark m-1" data-cat="gastronomia">Gastronomía</button>
+                <button class="btn btn-sm btn-outline-dark m-1" data-cat="historia">Historia</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="row g-4">
+            
+            <div class="col-12 item-blog historia scroll-anim">
+                <div class="card border-0 shadow-sm overflow-hidden">
+                    <div class="row g-0">
+                        <div class="col-md-8">
+                            <img src="img/blog-grande.jpg" class="img-fluid h-100 object-fit-cover" alt="Post Destacado">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center">
+                            <div class="card-body p-4">
+                                <span class="badge bg-primary mb-2">Historia</span>
+                                <h2 class="card-title fw-bold">Secretos del Éxodo Jujeño</h2>
+                                <p class="card-text text-muted">Un recorrido por los hitos históricos que marcaron la libertad de nuestro pueblo...</p>
+                                <a href="#" class="btn btn-link text-primary p-0 fw-bold">Leer más</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 item-blog gastronomia scroll-anim">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="img/blog-comida.jpg" class="card-img-top" alt="Gastronomía">
+                    <div class="card-body">
+                        <span class="badge bg-success mb-2">Gastronomía</span>
+                        <h4 class="fw-bold">Top 5: Mejores Empanadas</h4>
+                        <p class="text-muted small">Probamos las empanadas de Humahuaca y te contamos dónde están las más ricas.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 item-blog consejos scroll-anim">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="img/blog-consejo.jpg" class="card-img-top" alt="Consejos">
+                    <div class="card-body">
+                        <span class="badge bg-info text-white mb-2">Consejos</span>
+                        <h4 class="fw-bold">¿Cómo evitar el apunamiento?</h4>
+                        <p class="text-muted small">Tips esenciales para disfrutar de la Puna sin sufrir el mal de altura.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <section class="my-5 p-4 bg-white rounded shadow-sm scroll-anim">
+            <h4 class="fw-bold mb-4">Comentarios</h4>
+            
+            <div id="lista-comentarios" class="mb-4">
+                <div class="d-flex mb-3 border-bottom pb-2">
+                    <i class="bi bi-person-circle fs-3 me-3 text-secondary"></i>
+                    <div>
+                        <h6 class="mb-0 fw-bold">Diego Garcia</h6>
+                        <p class="text-muted small">¡Muy buenos consejos para el apunamiento! Me sirvieron mucho en mi último viaje.</p>
+                    </div>
+                </div>
+            </div>
+
+            <form id="form-comentario" class="mt-4">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Deja tu comentario</label>
+                    <textarea id="texto-comentario" class="form-control" rows="3" placeholder="Escribe aquí..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-dark">Publicar Comentario</button>
+            </form>
+        </section>
+    </main>
+
+    <div class="modal fade" id="modalPhishing" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title"><i class="bi bi-exclamation-triangle-fill me-2"></i>¡ALERTA! Identifica el Fraude</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="alert alert-info">
+                        <strong>Instrucciones:</strong> Observa el siguiente correo electrónico falso y <strong>haz clic en las 3 señales de fraude</strong> que encuentres.
+                    </div>
+
+                    <div class="border rounded p-4 bg-white shadow-sm" id="email-falso">
+                        <div class="border-bottom mb-3 pb-2">
+                            <p class="mb-1"><strong>De:</strong> <span class="badge bg-light text-dark trampa" data-info="¡ALERTA! El correo usa un dominio gratuito (@gmail) y no uno oficial (@jujuyturismo.com.ar)">jujuy-premios-ganaste@gmail.com</span></p>
+                            <p class="mb-1"><strong>Para:</strong> turista-afortunado@gmail.com</p>
+                            <p class="mb-0"><strong>Asunto:</strong> ¡URGENTE! GANASTE UN VIAJE A LAS SALINAS</p>
+                        </div>
+                        
+                        <div class="cuerpo-email">
+                            <p>Estimado usaurio,</p>
+                            <p>Felicidades, as sido seleccionado para un viaje gratis. <span class="text-primary text-decoration-underline trampa" style="cursor:pointer;" data-info="¡CUIDADO! Las faltas de ortografía (as, usaurio) son señales clásicas de correos fraudulentos.">Haga clic aquí inmediatamente</span> para reclamar su premio.</p>
+                            
+                            <p>Necesitamos que valide sus datos en nuestro sitio oficial:</p>
+                            <div class="bg-light p-2 rounded text-center mb-3">
+                                <code class="trampa" style="cursor:pointer;" data-info="¡PELIGRO! La dirección dice 'jujuy-promo-falsa.com' y no la web real. Siempre revisa la URL.">http://www.jujuy-promo-falsa.com/ganaste-viaje</code>
+                            </div>
+                            
+                            <p class="small text-muted">Si no responde en 10 minutos, perderá su premio para siempre.</p>
+                        </div>
+                    </div>
+
+                    <div id="feedback-phishing" class="mt-4 p-3 border rounded d-none bg-light">
+                        <h6 class="fw-bold"><i class="bi bi-lightbulb-fill text-warning me-2"></i>Explicación Técnica:</h6>
+                        <p id="texto-explicacion" class="mb-0"></p>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <p class="mb-0">Encontrados: <span id="contador-trampas" class="fw-bold">0</span>/3</p>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 class="mb-3">Newsletter</h5>
+                    <form>
+                        <input type="email" class="form-control mb-2" placeholder="Tu correo">
+                        <button class="btn btn-outline-light w-100">Suscribirme</button>
+                    </form>
+                </div>
+                
+                <div class="col-md-4 text-center">
+                    <h5 class="mb-3">Seguinos</h5>
+                    <div class="d-flex justify-content-center gap-3 fs-3">
+                        <a href="#" class="text-white"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <h5 class="mb-3">Nuestra Oficina</h5>
+                    <div class="ratio ratio-16x9">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d115865.73809623512!2d-65.3855523582031!3d-24.18321689999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x941b0f5cd827d065%3A0x7d02cb0bb2866992!2sSan%20Salvador%20de%20Jujuy%2C%20Jujuy!5e0!3m2!1ses-419!2sar!4v1714000000000!5m2!1ses-419!2sar" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-4 border-secondary">
+            <div class="text-center small">
+                <p class="mb-0">© 2026 - Universidad Nacional de Jujuy - Facultad de Ingeniería</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="scripts.js"></script>
+</body>
+</html>
